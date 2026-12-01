@@ -13,23 +13,30 @@ int main() {
     vector<int>v;
     sort(a.begin(), a.end());
     int i = 0, j = 1;
-    while( j <= 2*n && i < n)
+    while( j <= 2*n)
     {
-        if(a[i] != j) 
+        if(i< n && j == a[i]) 
         {
-            v.push_back(j);
+            i++;
         }
         else 
         {
-            i++;
+            v.push_back(j);
         }
         j++;
     }
     
     int cnt = 0;
-    for(int i = 0; i < n; i++)
+    int p = 0, q = 0;
+    while(p < n && q < n)
     {
-        if(v[i] > a[i]) cnt++;
+        if(v[p] > a[q])
+        {
+            cnt++;
+            p++;
+            q++;
+        }
+        else p++;
     }
     cout << cnt << endl;
 
